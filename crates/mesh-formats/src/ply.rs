@@ -317,7 +317,7 @@ fn parse_ascii(body: &[u8], layout: &Layout) -> Result<(TriangleMesh, AttributeS
     }
     let mut faces = Vec::with_capacity(layout.face_count);
     let mut attrs = AttributeStore::new_for_mesh(layout.face_count);
-    for i in 0..layout.face_count {
+    for face_attrs in attrs.faces.iter_mut().take(layout.face_count) {
         let line = lines
             .next()
             .ok_or_else(|| MeshError::InvalidFormat("PLY ended inside faces".to_string()))?;
@@ -351,7 +351,7 @@ fn parse_ascii(body: &[u8], layout: &Layout) -> Result<(TriangleMesh, AttributeS
                     "PLY material_id is negative".to_string(),
                 ));
             }
-            attrs.faces[i].material_id = Some(id as u32);
+            face_attrs.material_id = Some(id as u32);
         }
         if nums.next().is_some() {
             return Err(MeshError::InvalidFormat(
@@ -373,7 +373,7 @@ fn parse_binary(body: &[u8], layout: &Layout) -> Result<(TriangleMesh, Attribute
     }
     let mut faces = Vec::with_capacity(layout.face_count);
     let mut attrs = AttributeStore::new_for_mesh(layout.face_count);
-    for i in 0..layout.face_count {
+    for face_attrs in attrs.faces.iter_mut().take(layout.face_count) {
         let n = read_uint(body, &mut cursor, layout.count_type)?;
         if n != 3 {
             return Err(MeshError::UnsupportedFormat(
@@ -386,7 +386,7 @@ fn parse_binary(body: &[u8], layout: &Layout) -> Result<(TriangleMesh, Attribute
         faces.push([a, b, c]);
         if layout.has_material {
             let id = read_uint(body, &mut cursor, Scalar::I32)?;
-            attrs.faces[i].material_id = Some(id);
+            face_attrs.material_id = Some(id);
         }
     }
     Ok((TriangleMesh::from_parts(vertices, faces), attrs))
