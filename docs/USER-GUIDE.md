@@ -30,7 +30,7 @@ The desktop window shows the file before and after repair, defect edges, and fil
 | `.svg` | Simple closed shapes, extruded into a solid 1 mm thick. The numbers in the shape are millimeters. Supported shapes are `rect`, `polygon`, a closed `polyline`, `circle`, `ellipse` (32 sides), and a `path` of `M`, `L`, `H`, `V`, and `Z` only. | `viewBox` and document size are not applied. Curves, `transform` attributes, holes, and more than one contour in a single path are refused. SVG is import-only. Export a mesh format. |
 | `.step`, `.stp` | Tessellated triangles stored as `POLY_LOOP` faces of three `CARTESIAN_POINT`s. | Analytic solids (cylinders, spheres, NURBS, and any face that is not already a triangle) are refused. STEP is import-only. Export a mesh format. |
 
-CLI and desktop loads also refuse a file over 256 MiB, or a mesh over 10 million vertices or triangles.
+CLI and desktop loads also refuse a file over 768 MiB, an unpacked 3MF over 768 MiB, or a mesh over 10 million vertices or triangles.
 
 ## What each profile fixes
 

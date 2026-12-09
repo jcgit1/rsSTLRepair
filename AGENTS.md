@@ -20,6 +20,4 @@ cargo test --workspace
 
 ## Next Slice
 
-Phase 2 geometry, PLY/AMF/glTF, the localhost repair service, Aggressive controlled remeshing, and the publish user guide are in the tree. SVG import extrudes simple contours. STEP import reads triangular `POLY_LOOP` faces only. Still open:
-
-1. Large-mesh benchmarks and slicer compatibility checks beyond the current fixtures.
+The milestone list in `ROADMAP.md` is in the tree, including the 12,288-face grid check and the OrcaSlicer `--info` reload. The engine safety cap is 768 MB for a file on disk and 768 MB for an unpacked 3MF. Planned, not started: a public repair page, progress bars in `mesh-repair` and on that page, plus tighter public-page limits of 500 MB for an input file and 2 GB for an output file. Do not start analytic STEP meshing, SVG curves, UV or texture import, a browser UI, or a public host unless the user asks for that gap. `ROADMAP.md` section "Remaining before the original feature set" is the list of those gaps. A full G-code slice is not part of the test suite.

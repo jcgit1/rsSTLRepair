@@ -2,10 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+- The file-size safety cap is 768 MB on disk and 768 MB for an unpacked 3MF.
+
 ### Added
 - Aggressive controlled remesh of skinny defect patches. Long edges split and short edges collapse on the input surface. Faces that no longer lie on one input triangle use spatial attribute transfer and are marked uncertain.
 - Import-only SVG extrusion of simple closed shapes, and import-only STEP reading of triangular `POLY_LOOP` faces. Curves, transforms, holes, and analytic STEP solids are refused.
 - Publish-facing user guide (`docs/USER-GUIDE.md`) describing what each profile fixes and what is left unchanged.
+- A 12,288-face grid repair check, and an OrcaSlicer reload of a package after a no-op copy and after a Standard hole repair.
 
 ## [0.3.0] - 2026-11-20
 

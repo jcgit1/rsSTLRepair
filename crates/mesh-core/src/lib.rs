@@ -75,10 +75,10 @@ pub struct ResourceLimits {
 impl Default for ResourceLimits {
     fn default() -> Self {
         Self {
-            max_file_bytes: 256 * 1024 * 1024,
+            max_file_bytes: 768 * 1024 * 1024,
             max_triangles: 10_000_000,
             max_vertices: 10_000_000,
-            max_decompressed_bytes: 512 * 1024 * 1024,
+            max_decompressed_bytes: 768 * 1024 * 1024,
         }
     }
 }
