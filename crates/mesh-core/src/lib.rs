@@ -47,7 +47,7 @@ pub enum RepairProfile {
     Conservative,
     /// Automatically repair common defects, including small holes and simple non-manifold edges.
     Standard,
-    /// Wider hole caps and aggressive loose-fragment removal; may drop small details.
+    /// Wider hole caps, loose-fragment removal, and local remeshing. Remeshed faces can lose exact paint correspondence.
     Aggressive,
 }
 
@@ -75,10 +75,10 @@ pub struct ResourceLimits {
 impl Default for ResourceLimits {
     fn default() -> Self {
         Self {
-            max_file_bytes: 256 * 1024 * 1024,
+            max_file_bytes: 768 * 1024 * 1024,
             max_triangles: 10_000_000,
             max_vertices: 10_000_000,
-            max_decompressed_bytes: 512 * 1024 * 1024,
+            max_decompressed_bytes: 768 * 1024 * 1024,
         }
     }
 }
